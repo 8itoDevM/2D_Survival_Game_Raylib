@@ -3,14 +3,15 @@
 #include "tower.h"
 #include "map.h"
 #include "tower_placer.h"
+#include <vector>
 
 class Game{
 public:
     Game();
 
     Map map;
-    Tower tower;
     TowerPlacer tower_placer;
+    std::vector<Tower> towers;
 
     void Initialize();
     void Draw();

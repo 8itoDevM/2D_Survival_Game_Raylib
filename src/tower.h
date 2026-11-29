@@ -11,6 +11,9 @@ public:
     float offset;
     int life ;
     int tile_size;
+
     void Draw();
+    void Destroy();
+
     Vector2 GetCoordinates(Vector2 pos);
 };

@@ -7,17 +7,30 @@ TowerPlacer::TowerPlacer(){
     placed = false;
 };
 
-void TowerPlacer::Update(){
-    if(placed) return;
+void TowerPlacer::Update(std::vector<Tower>& towers){
+    
+};
 
-    mouse_position = GetMousePosition();
-    current_tile = ConvertPositionToGrid(mouse_position);
+void TowerPlacer::Draw(){
+    int count = 0;
+    for(Tower& tower : placer_towers){
+        tower.Draw();
+        count++;
+    }
+    DrawText(TextFormat("Mouse X: %.0f | Mouse Y: %.0f", mouse_position.x, mouse_position.y), 10, 10, 20, BLACK);
+    DrawText(TextFormat("Tile X: %.0f | Tile Y: %.0f", current_tile.x, current_tile.y), 10, 40, 20, BLACK);
+    DrawText(TextFormat("Number of towers: %d", count), 10, 70, 20, BLACK);
+}
 
-    if (current_tile.x > 10 || current_tile.x < 1) return;
-    if (current_tile.y > 10 || current_tile.y < 1) return;
-
+void TowerPlacer::PlaceTower(std::vector<Tower>& towers){
     bool should_place = true;
-    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
+    if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+        mouse_position = GetMousePosition();
+        current_tile = ConvertPositionToGrid(mouse_position);
+
+        if (current_tile.x > 10 || current_tile.x < 1) return;
+        if (current_tile.y > 10 || current_tile.y < 1) return;
+
         for(Tower& tower : towers){
             if(tower.raw_position.x == current_tile.x &&
                 tower.raw_position.y == current_tile.y){
@@ -31,17 +44,7 @@ void TowerPlacer::Update(){
             towers.push_back(new_tower);
         }
     };
-};
-
-void TowerPlacer::Draw(){
-    int count = 0;
-    for(Tower& tower : towers){
-        tower.Draw();
-        count++;
-    }
-    DrawText(TextFormat("Mouse X: %.0f | Mouse Y: %.0f", mouse_position.x, mouse_position.y), 10, 10, 20, BLACK);
-    DrawText(TextFormat("Tile X: %.0f | Tile Y: %.0f", current_tile.x, current_tile.y), 10, 40, 20, BLACK);
-    DrawText(TextFormat("Number of towers: %d", count), 10, 70, 20, BLACK);
+    placer_towers = towers;
 }
 
 Vector2 TowerPlacer::ConvertPositionToGrid(Vector2 mouse_pos){

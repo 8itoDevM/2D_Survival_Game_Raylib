@@ -11,10 +11,13 @@ public:
     bool placed;
 
     Map map;
-    std::vector<Tower> towers;
+    std::vector<Tower> placer_towers;
 
     TowerPlacer();
-    void Update();
+    void Update(std::vector<Tower>& towers);
     void Draw();
+
+    void PlaceTower(std::vector<Tower>& towers);
+
     Vector2 ConvertPositionToGrid(Vector2 mouse_pos);
 };

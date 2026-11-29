@@ -17,6 +17,10 @@ void Tower::Draw(){
     DrawRectangle(coordinates.x, coordinates.y, px_size, px_size, RED);
 };
 
+void Tower::Destroy(){
+    
+};
+
 Vector2 Tower::GetCoordinates(Vector2 pos){
     return Vector2 { (map.cell_size * pos.x) - offset, (map.cell_size * pos.y) - offset };
 };

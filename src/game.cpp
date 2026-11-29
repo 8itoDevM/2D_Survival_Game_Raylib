@@ -6,11 +6,10 @@ Game::Game(){
 };
 
 void Game::Initialize(){
-    
 };
 
 void Game::Update(){
-    tower_placer.Update();
+    tower_placer.PlaceTower(towers);
 };
 
 void Game::Draw(){
