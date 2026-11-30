@@ -14,10 +14,11 @@ public:
     std::vector<Tower> placer_towers;
 
     TowerPlacer();
+    
     void Update();
     void Draw();
 
-    void PlaceTower(std::vector<Tower>& towers);
+    void PlaceTower(std::vector<Tower>& towers, TowerType tower_type);
     void DestroyTower(std::vector<Tower>& towers);
 
     Vector2 ConvertPositionToGrid(Vector2 mouse_pos);

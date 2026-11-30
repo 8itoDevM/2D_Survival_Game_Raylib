@@ -2,9 +2,19 @@
 #include "raylib.h"
 #include "map.h"
 
+enum class TowerType{
+    Normal,
+    Repair,
+    Money,
+    Defense,
+    Attack
+};
+
 class Tower{
 public:
-    Tower();
+    Tower(TowerType tower_type = TowerType::Normal);
+    TowerType type;
+
     int px_size;
     Vector2 raw_position;
     Map map;
@@ -13,7 +23,6 @@ public:
     int tile_size;
 
     void Draw();
-    void Destroy();
 
     Vector2 GetCoordinates(Vector2 pos);
 };

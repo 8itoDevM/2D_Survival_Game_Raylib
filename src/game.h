@@ -11,6 +11,7 @@ public:
 
     Map map;
     TowerPlacer tower_placer;
+    TowerType tower_type;
     std::vector<Tower> towers;
 
     void Initialize();

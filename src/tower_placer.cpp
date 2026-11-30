@@ -23,7 +23,7 @@ void TowerPlacer::Draw(){
     DrawText(TextFormat("Number of towers: %d", count), 10, 70, 20, BLACK);
 }
 
-void TowerPlacer::PlaceTower(std::vector<Tower>& towers){
+void TowerPlacer::PlaceTower(std::vector<Tower>& towers, TowerType tower_type){
     if(!CheckOutOfBonds()) return;
 
     bool should_place = true;
@@ -35,7 +35,7 @@ void TowerPlacer::PlaceTower(std::vector<Tower>& towers){
             }
         }
         if (should_place){
-            Tower new_tower = Tower();
+            Tower new_tower = Tower(tower_type);
             new_tower.raw_position = current_tile;
 
             towers.push_back(new_tower);
@@ -65,6 +65,6 @@ Vector2 TowerPlacer::ConvertPositionToGrid(Vector2 mouse_pos){
 };
 
 bool TowerPlacer::CheckOutOfBonds(){
-    if ((current_tile.x > 10 || current_tile.x < 1) && ((current_tile.y > 10 || current_tile.y < 1) )) return false; // is out of bounds
+    if ((current_tile.x > 10 || current_tile.x < 1) || ((current_tile.y > 10 || current_tile.y < 1) )) return false; // is out of bounds
     return true; // is inbound
 };
