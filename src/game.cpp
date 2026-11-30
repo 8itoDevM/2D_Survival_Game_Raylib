@@ -9,7 +9,9 @@ void Game::Initialize(){
 };
 
 void Game::Update(){
+    tower_placer.Update();
     tower_placer.PlaceTower(towers);
+    tower_placer.DestroyTower(towers);
 };
 
 void Game::Draw(){
@@ -17,3 +19,5 @@ void Game::Draw(){
     map.Draw();
     tower_placer.Draw();
 };
+
+

@@ -7,8 +7,9 @@ TowerPlacer::TowerPlacer(){
     placed = false;
 };
 
-void TowerPlacer::Update(std::vector<Tower>& towers){
-    
+void TowerPlacer::Update(){
+    mouse_position = GetMousePosition();
+    current_tile = ConvertPositionToGrid(mouse_position);
 };
 
 void TowerPlacer::Draw(){
@@ -23,14 +24,10 @@ void TowerPlacer::Draw(){
 }
 
 void TowerPlacer::PlaceTower(std::vector<Tower>& towers){
+    if(!CheckOutOfBonds()) return;
+
     bool should_place = true;
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-        mouse_position = GetMousePosition();
-        current_tile = ConvertPositionToGrid(mouse_position);
-
-        if (current_tile.x > 10 || current_tile.x < 1) return;
-        if (current_tile.y > 10 || current_tile.y < 1) return;
-
         for(Tower& tower : towers){
             if(tower.raw_position.x == current_tile.x &&
                 tower.raw_position.y == current_tile.y){
@@ -45,8 +42,29 @@ void TowerPlacer::PlaceTower(std::vector<Tower>& towers){
         }
     };
     placer_towers = towers;
-}
+};
+
+void TowerPlacer::DestroyTower(std::vector<Tower>& towers){
+    if(!CheckOutOfBonds()) return;
+
+    int count = 0;
+    if(IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)){
+        for(Tower& tower : towers){
+            if(tower.raw_position.x == current_tile.x &&
+                tower.raw_position.y == current_tile.y){
+                towers.erase(towers.begin() + count);
+            }
+            count++;
+        }        
+    };
+    placer_towers = towers;
+};
 
 Vector2 TowerPlacer::ConvertPositionToGrid(Vector2 mouse_pos){
     return Vector2 { (float)((int)(mouse_pos.x / map.cell_size) + 1), (float)((int)(mouse_pos.y / map.cell_size) + 1) };
+};
+
+bool TowerPlacer::CheckOutOfBonds(){
+    if ((current_tile.x > 10 || current_tile.x < 1) && ((current_tile.y > 10 || current_tile.y < 1) )) return false; // is out of bounds
+    return true; // is inbound
 };
